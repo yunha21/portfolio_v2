@@ -1,0 +1,36 @@
+{
+  "rawSource": "reference\\music_prediction_organized\\01_원천_중간데이터\\2019-2022 주간차트(댄스).csv",
+  "rawRows": [
+    {
+      "Title": "MILLIONS",
+      "Artist": "WINNER",
+      "Album": "MILLIONS",
+      "Rank": "1",
+      "Date": "201901-week1"
+    },
+    {
+      "Title": "벌써 12시",
+      "Artist": "청하",
+      "Album": "벌써 12시",
+      "Rank": "2",
+      "Date": "201901-week1"
+    },
+    {
+      "Title": "YES or YES",
+      "Artist": "TWICE (트와이스)",
+      "Album": "YES or YES",
+      "Rank": "3",
+      "Date": "201901-week1"
+    },
+    {
+      "Title": "Love Shot",
+      "Artist": "EXO",
+      "Album": "LOVE SHOT - The 5th Album Repackage",
+      "Rank": "4",
+      "Date": "201901-week1"
+    }
+  ],
+  "preprocessingSource": "reference\\music_prediction_organized\\02_데이터수집_전처리\\데이터셋 전처리 코드.ipynb",
+  "preprocessingCode": "def make_dataset(file):\n    df = pd.read_csv(file, encoding=\"utf-8\")\n    \n    #Rank 오름차순으로 정렬\n    df = df.sort_values(['Rank','Date'])\n    \n    #Title, Artist가 같으면 맨 처음 record만 남김\n    df = df.drop_duplicates(subset=['Title','Artist'],keep='first')\n    \n    #album 컬럼 삭제\n    df = df.drop(['Album'],axis=1)\n    \n    #Top10 여부 컬럼 생성\n    df['Top10'] = np.where(df['Rank']<=10, '1', '0')\n    \n    df.reset_index(drop=True)\n    \n    return df",
+  "presentationSource": "reference\\music_prediction_organized\\05_학술대회_논문_발표\\[한국디지털콘텐츠학회] 2024 하계종합학술대회_팔표자료.pptx"
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fcfbf9" />
+    <meta name="description" content="개발자 최윤하의 포트폴리오입니다. 프로젝트와 기술 경험을 소개합니다." />
+    <title>CHOI YOONHA — Portfolio</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="./js/data.js" defer></script>
+    <script src="./js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <div id="site-shell">
+      <header class="site-header" id="top">
+        <div class="header-inner page-width">
+          <a class="brand" href="#about" aria-label="최윤하 포트폴리오 홈"><strong>CY.</strong><span>PORTFOLIO</span></a>
+          <nav class="site-nav" aria-label="주 메뉴">
+            <a href="#about" data-nav="about" class="active" aria-current="page">About</a>
+            <a href="#projects" data-nav="projects">Projects</a>
+            <a href="#technical" data-nav="technical">Technical</a>
+            <a href="#experience" data-nav="experience">Experience</a>
+            <a href="#skills" data-nav="skills">Skills</a>
+            <a href="#contact" data-nav="contact">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="main" class="page-width">
+        <section class="hero about-hero" id="about" aria-labelledby="hero-title">
+          <div class="hero-name">
+            <h1 id="hero-title">CHOI<br />YOONHA <span class="slash">/</span></h1>
+            <p class="about-role">Software Developer</p>
+            <p class="about-location">Seoul, South Korea</p>
+          </div>
+          <div class="hero-about about-copy">
+            <p class="about-label">ABOUT ME</p>
+            <h2>사용자의 관점에서 생각하고,<br />기술로 구현합니다.</h2>
+            <p>소프트웨어와 경영정보를 함께 공부하며 기술이 실제 서비스에서 어떻게 활용되는지에 관심을 가져왔습니다.</p>
+            <p>WON ATTACK 프로젝트에서는 복잡한 금융 분석 결과를 사용자가 이해하기 쉽도록 시각화하고, 익숙한 서비스 흐름을 바탕으로 화면을 구현했습니다.</p>
+            <p>Java와 Spring 기반 백엔드 개발부터 데이터베이스, 인프라 환경까지 학습하며, 기능 구현뿐 아니라 서비스 전체의 흐름을 이해하는 개발자로 성장하고 있습니다.</p>
+          </div>
+        </section>
+
+        <section class="content-section" id="projects" aria-labelledby="projects-heading">
+          <div class="section-heading"><h2 id="projects-heading"><span class="square"></span>PROJECTS</h2><p>SELECTED WORK</p></div>
+          <div class="project-grid" id="project-grid"></div>
+        </section>
+
+        <section class="content-section" id="technical" aria-labelledby="technical-heading">
+          <div class="section-heading"><h2 id="technical-heading"><span class="square"></span>TECHNICAL EXPERIENCE</h2><p>프로젝트와 실습을 통해 익힌 기술을 구현하고 적용한 경험입니다.</p></div>
+          <div class="technical-grid" id="technical-grid"></div>
+        </section>
+
+        <section class="content-section profile-section" id="experience" aria-labelledby="experience-heading">
+          <div class="section-heading"><h2 id="experience-heading"><span class="square"></span>EXPERIENCE &amp; EDUCATION</h2></div>
+          <div class="profile-group"><h3>EXPERIENCE</h3><div id="experience-list" class="profile-entries"></div></div>
+          <div class="profile-group"><h3>EDUCATION</h3><div id="education-list" class="profile-entries"></div></div>
+        </section>
+
+        <section class="content-section skills-section" id="skills" aria-labelledby="skills-heading">
+          <div class="section-heading"><h2 id="skills-heading"><span class="square"></span>SKILLS</h2></div>
+          <div id="skills-list" class="skills-list"></div>
+        </section>
+      </main>
+
+      <footer class="site-footer page-width" id="contact">
+        <small>© <span id="year"></span> Choi Yoonha. All rights reserved.</small>
+        <div class="footer-links"><span class="footer-note">CONTACT</span><a id="github-link" href="#" hidden target="_blank" rel="noopener noreferrer">GitHub ↗</a><a id="email-link" href="#" hidden>Email ↗</a><span id="contact-placeholder">연락처 링크는 추후 추가 예정</span></div>
+      </footer>
+    </div>
+
+    <div class="panel-layer" id="panel-layer" hidden>
+      <div class="panel-overlay" data-close-panel></div>
+      <aside class="detail-panel" id="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detail-title" tabindex="-1">
+        <div class="panel-top"><span class="panel-kicker" id="detail-kicker"></span><button class="panel-close" id="panel-close" type="button" aria-label="상세 패널 닫기">×</button></div>
+        <div id="detail-content"></div>
+      </aside>
+      <div class="image-lightbox" id="image-lightbox" role="dialog" aria-modal="true" aria-label="이미지 확대 보기" tabindex="-1" hidden>
+        <button class="image-lightbox-close" id="image-lightbox-close" type="button" aria-label="확대 이미지 닫기">×</button>
+        <img id="image-lightbox-image" alt="" />
+      </div>
+    </div>
+  </body>
+</html>
